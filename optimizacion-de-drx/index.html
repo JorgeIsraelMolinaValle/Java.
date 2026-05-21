@@ -1,0 +1,280 @@
+<!-- ================================================== -->
+<!-- .html De Mosli Tesis Molina Valle Jorge Israel. -->
+<!-- ================================================== -->
+
+
+
+<!-- ================================================== -->
+<!-- Configuración Inicial. -->
+<!-- ================================================== -->
+<!DOCTYPE html>
+  <!-- Se declara el tipo de documento HTML5. -->
+<html lang="es">
+  <!-- Se define el español como idioma principal. -->
+<head>
+  <!-- Se inicia el bloque donde se configuran los metadatos y se enlazan las dependencias externas del sistema. -->
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Se define la codificación UTF-8 para soportar caracteres especiales y se ajusta la escala visual para dispositivos móviles. -->
+  <title>Mosli Patrón De DRX.</title>
+    <!-- Se asigna el título de la página que aparecerá en la pestaña del navegador. -->
+  <link rel="stylesheet" href="css/EstilosDeMosli.css">
+    <!-- Se vincula la hoja de estilos donde se definen las propiedades visuales y la disposición de la interfaz gráfica. -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Se importa la biblioteca gráfica principal encargada de renderizar las gráficas. -->
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom"></script>
+    <!-- Se carga el complemento de interactividad que permitirá al usuario realizar acercamientos sobre áreas específicas. -->
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+    <!-- Se añade el plugin para el manejo de etiquetas de datos, facilitando la visualización directa de valores. -->
+</head>
+<body>
+  <!-- Se abre el cuerpo del documento, el cual contendrá toda la estructura visible e interactiva de la aplicación. -->
+
+
+
+<!-- ================================================== -->
+<!-- Video. -->
+<!-- ================================================== -->
+  <div id="pantallacarga"><video id="introVideo" src="static/anima.mp4" autoplay muted playsinline></video><button id="botonomitir">Omitir.</button></div>
+    <!-- Se estructura la pantalla de carga inicial que reproduce un video de presentación, incluyendo un control para saltar esta animación. -->
+  <div class="contenedor" id="app" aria-hidden="true">
+    <!-- Se define el contenedor principal de la aplicación, el cual se mantiene oculto temporalmente. -->
+
+
+
+<!-- ================================================== -->
+<!-- Cuadros. -->
+<!-- ================================================== -->
+
+
+<!-- ================================================== -->
+<!-- Cuadro 1: Título. -->
+<!-- ================================================== -->
+<header id="titulo"><h1>Mosli Patrón De Difracción De Rayos X.</h1></header>
+        <!-- Se crea el título. -->
+     
+     
+<!-- ================================================== -->
+<!-- Cuadro 2: Botones. -->
+<!-- ================================================== -->
+    <section id="controles">
+        <!-- Se crea la sección para los botones. --> 
+        
+<!-- ================================================== -->
+<!-- Menú De Herramientas. -->
+<!-- ================================================== -->
+      <div class="desplegable"><button id="btnHerramientas">Herramientas. ▾</button>
+        <!-- Se despliega el menú de Herramientas destinado a la extracción de datos, exportación gráfica y manipulación del entorno visual. -->
+        <div id="menuHerramientas" class="menudesplegable">
+          <!-- Se crea el menú desplegable principal de las herramientas. -->
+          <div class="submenu"><button class="submenualternable">Descargar. ▸</button><div class="contenidosubmenu">
+            <!-- Se crea el menú Descargar. -->
+            <div class="submenu"><button class="submenualternable">Archivos .asr. ▸</button><div class="contenidosubmenu">
+              <!-- Se crea el menú Archivos .asr para descargar los archivos en formato .asr. -->
+              <div class="submenu"><button class="submenualternable">Del Estándar. ▸</button><div class="contenidosubmenu">
+                <!-- Se crea el menú Del Estándar para descargar los archivos en formato .asr del estándar. -->
+                <div class="submenu"><button class="submenualternable">De Picos. ▸</button><div class="contenidosubmenu"><button id="btnDescargarPicosEstandar">Del Estándar.</button><button id="btnDescargarPicosLMEstandar">De Levenberg-Marquardt.</button><button id="btnDescargarPicosPSOEstandar">De PSO.</button><button id="btnDescargarPicosGAEstandar">Del Algoritmo Genético.</button></div></div>
+                  <!-- Se crea el menú De Picos para descargar los archivos en formato .asr de los picos del estándar para cada función. -->
+                <div class="submenu"><button class="submenualternable">Del Ajuste. ▸</button><div class="contenidosubmenu"><button id="btnDescargarAjusteLMEstandar">De Levenberg-Marquardt.</button><button id="btnDescargarAjustePSOEstandar">De PSO.</button><button id="btnDescargarAjusteGAEstandar">Del Algoritmo Genético.</button></div></div>
+                  <!-- Se crea el menú Del Ajuste para descargar los archivos en formato .asr de la envolvente del estándar para cada función. -->
+                <div class="submenu"><button class="submenualternable">De Descomposición De Perfiles. ▸</button><div class="contenidosubmenu"><button id="btnDescargarDeconvLMEstandar">De Picos De Levenberg-Marquardt.</button><button id="btnDescargarDeconvPSOEstandar">De Picos De PSO.</button><button id="btnDescargarDeconvGAEstandar">De Picos Del Algoritmo Genético.</button></div></div>
+                  <!-- Se crea el menú De Descomposición De Perfiles para descargar los archivos en formato .asr que modelan cada campana individual del estándar para cada función. -->
+              </div></div>
+              <div class="submenu"><button class="submenualternable">De La Muestra. ▸</button><div class="contenidosubmenu">
+                <!-- Se crea el menú De La Muestra para descargar los archivos en formato .asr de la muestra. -->
+                <button id="btnDescargar">Datos Actuales.</button>
+                  <!-- Se crea el botón Datos Actuales para descargar los datos de la muestra actuales. -->
+                <div class="submenu"><button class="submenualternable">De Picos. ▸</button><div class="contenidosubmenu"><button id="btnDescargarPicosMuestra">De La Muestra.</button><button id="btnDescargarPicosLMMuestra">De Levenberg-Marquardt.</button><button id="btnDescargarPicosPSOMuestra">De PSO.</button><button id="btnDescargarPicosGAMuestra">Del Algoritmo Genético.</button></div></div>
+                  <!-- Se crea el menú De Picos para descargar los archivos en formato .asr de los picos de la muestra para cada función. -->
+                <div class="submenu"><button class="submenualternable">Del Ajuste. ▸</button><div class="contenidosubmenu"><button id="btnDescargarAjusteLMMuestra">De Levenberg-Marquardt.</button><button id="btnDescargarAjustePSOMuestra">De PSO.</button><button id="btnDescargarAjusteGAMuestra">Del Algoritmo Genético.</button></div></div>
+                  <!-- Se crea el menú Del Ajuste para descargar los archivos en formato .asr de la envolvente de la muestra para cada función. -->
+                <div class="submenu"><button class="submenualternable">De Descomposición De Perfiles. ▸</button><div class="contenidosubmenu"><button id="btnDescargarDeconvLMMuestra">De Picos De Levenberg-Marquardt.</button><button id="btnDescargarDeconvPSOMuestra">De Picos De PSO.</button><button id="btnDescargarDeconvGAMuestra">De Picos Del Algoritmo Genético.</button></div></div>
+                  <!-- Se crea el menú De Descomposición De Perfiles para descargar los archivos en formato .asr que modelan cada campana individual de la muestra para cada función. -->
+              </div></div>
+              <div class="submenu"><button class="submenualternable">De Deconvoluciones. ▸</button><div class="contenidosubmenu">
+                <!-- Se crea el menú De Deconvoluciones para descargar los archivos en formato .asr que modelan la deconvolución. -->
+                <div class="submenu"><button class="submenualternable">Generales. ▸</button><div class="contenidosubmenu"><button id="btnDescargarPerfilTotalPuroLM">De Levenberg-Marquardt.</button><button id="btnDescargarPerfilTotalPuroPSO">De PSO.</button><button id="btnDescargarPerfilTotalPuroGA">Del Algoritmo Genético.</button></div></div>
+                  <!-- Se crea el menú Generales para descargar los archivos en formato .asr que modelan la deconvolución general para cada función. -->
+                <div class="submenu"><button class="submenualternable">Por Picos. ▸</button><div class="contenidosubmenu"><button id="btnDescargarPicosPurosLM">De Picos De Levenberg-Marquardt.</button><button id="btnDescargarPicosPurosPSO">De Picos De PSO.</button><button id="btnDescargarPicosPurosGA">De Picos Del Algoritmo Genético.</button></div></div>
+                  <!-- Se crea el menú Por Picos para descargar los archivos en formato .asr que modelan la deconvolución por picos para cada función. -->
+              </div></div>
+              <div class="submenu"><button class="submenualternable">De Residuos. ▸</button><div class="contenidosubmenu"><button id="btnDescargarResiduosLM">De Levenberg-Marquardt.</button><button id="btnDescargarResiduosPSO">De PSO.</button><button id="btnDescargarResiduosGA">Del Algoritmo Genético.</button></div></div>
+                <!-- Se crea el menú De Residuos para descargar los archivos en formato .asr que modelan los residuos para cada función. -->
+            </div></div>
+            <div class="submenu"><button class="submenualternable">Gráfica Actual. ▸</button><div class="contenidosubmenu"><button id="descargarImg">Gráfica Principal (Intensidad Vs 2Θ).</button><button id="btnDescargarImgResiduos">Gráfica de Residuos (Residuos Vs 2Θ).</button><button id="btnDescargarImgMetricas">Gráfica de Métricas (R<sub>wp</sub>​ Vs. GoF).</button></div></div>
+              <!-- Se crea el menú Gráfica Actual para descargar la imagen actual en .png de cada una de las gráficas. -->
+            <button id="btnDescargarCSV">Datos Obtenidos .CSV.</button>
+              <!-- Se crea el menú Datos Obtenidos .CSV para descargar los parámetros finales del análisis en un .csv. -->
+          </div></div>
+          <div class="submenu"><button class="submenualternable">Zoom. ▸</button><div class="contenidosubmenu">
+            <!-- Se crea el menú Zoom. -->
+            <div class="submenu"><button class="submenualternable">Gráfica Principal (Intensidad Vs 2Θ). ▸</button><div class="contenidosubmenu"><button id="btnZoomRango">Zoom Por Rango.</button><button id="restaurarZoom">Restaurar Zoom.</button></div></div>
+              <!-- Se crea el menú Gráfica Principal (Intensidad Vs 2Θ) para hacer zoom por rango o restaurarlo en esta gráfica. -->
+            <div class="submenu"><button class="submenualternable">Gráfica de Residuos (Residuos Vs 2Θ). ▸</button><div class="contenidosubmenu"><button id="btnZoomRangoResiduos">Zoom Por Rango.</button><button id="btnRestaurarZoomResiduos">Restaurar Zoom.</button></div></div>
+              <!-- Se crea el menú Gráfica de Residuos (Residuos Vs 2Θ) para hacer zoom por rango o restaurarlo en esta gráfica. -->
+            <div class="submenu"><button class="submenualternable">Gráfica de Métricas (R<sub>wp</sub>​ Vs. GoF). ▸</button><div class="contenidosubmenu"><button id="btnZoomRangoMetricas">Zoom Por Rango.</button><button id="btnRestaurarZoomMetricas">Restaurar Zoom.</button></div></div>
+              <!-- Se crea el menú Gráfica de Métricas (Rwp​ Vs. GoF) para hacer zoom por rango o restaurarlo en esta gráfica. -->
+          </div></div>
+          <div class="submenu"><button class="submenualternable">Escala. ▸</button><div class="contenidosubmenu">
+            <!-- Se crea el menú Escala. -->
+            <div class="submenu"><button class="submenualternable">Gráfica Principal (Intensidad Vs 2Θ). ▸</button><div class="contenidosubmenu"><button id="btnEscala">Definir Escala Manualmente.</button><button id="btnRestaurarEscala">Restaurar Escala Original.</button></div></div>
+              <!-- Se crea el menú Gráfica Principal (Intensidad Vs 2Θ) para definir la escala o restaurarla en esta gráfica. -->
+            <div class="submenu"><button class="submenualternable">Gráfica de Residuos (Residuos Vs 2Θ). ▸</button><div class="contenidosubmenu"><button id="btnEscalaResiduos">Definir Escala Manualmente.</button><button id="btnRestaurarEscalaResiduos">Restaurar Escala Original.</button></div></div>
+              <!-- Se crea el menú Gráfica de Residuos (Residuos Vs 2Θ) para definir la escala o restaurarla en esta gráfica. -->
+            <div class="submenu"><button class="submenualternable">Gráfica de Métricas (R<sub>wp</sub>​ Vs. GoF). ▸</button><div class="contenidosubmenu"><button id="btnEscalaMetricas">Definir Escala Manualmente.</button><button id="btnRestaurarEscalaMetricas">Restaurar Escala Original.</button></div></div>
+              <!-- Se crea el menú Gráfica de Métricas (Rwp​ Vs. GoF) para definir la escala o restaurarla en esta gráfica. -->
+          </div></div>
+          <div class="submenu"><button class="submenualternable">Quitar/Poner Cuadrícula. ▸</button><div class="contenidosubmenu"><button id="quitarCuadricula">Gráfica Principal (Intensidad Vs 2Θ).</button><button id="btnQuitarCuadriculaResiduos">Gráfica de Residuos (Residuos Vs 2Θ).</button><button id="btnQuitarCuadriculaMetricas">Gráfica de Métricas (R<sub>wp</sub>​ Vs. GoF).</button></div></div>
+            <!-- Se crea el menú Quitar/Poner Cuadrícula para quitar o poner la cuadrícula en cada gráfica. -->
+          <div class="submenu"><button class="submenualternable">Pantalla Completa. ▸</button><div class="contenidosubmenu"><button id="btnPantallaCompleta">Gráfica Principal (Intensidad Vs 2Θ).</button><button id="btnPantallaCompletaResiduos">Gráfica de Residuos (Residuos Vs 2Θ).</button><button id="btnPantallaCompletaMetricas">Gráfica de Métricas (R<sub>wp</sub>​ Vs. GoF).</button></div></div>
+            <!-- Se crea el menú Pantalla Completa para poner para cada gráfica la pantalla completa. -->
+        </div>
+      </div>           
+      
+<!-- ================================================== -->
+<!-- Menú Para Cargar Archivos .asr. -->
+<!-- ================================================== -->  
+      <button id="btnCargarASR">Cargar Archivos .asr.</button>
+        <!-- Se crea el botón Cargar Archivos .asr para la importación de datos experimentales. -->
+        
+<!-- ================================================== -->
+<!-- Menú De Gráficas. -->
+<!-- ================================================== -->
+      <div class="desplegable"><button id="btnGrafica">Gráficas. ▾</button>
+        <!-- Se crea el menú Gráficas para graficar las diversas funciones. -->
+        <div id="menuGrafica" class="menudesplegable">
+          <!-- Se crea el menú desplegable principal de las gráficas. -->
+          <div class="submenu"><button class="submenualternable">Gráficas Del Estándar. ▸</button><div class="contenidosubmenu">
+            <!-- Se crea el menú Gráficas Del Estándar para graficar los diferentes datos del estándar. -->
+            <button id="grafEstandar">Gráfica De Datos Crudos Del Estándar.</button>
+              <!-- Se crea el botón Gráfica De Datos Crudos Del Estándar para graficar los datos crudos del estándar. -->
+            <div class="submenu"><button class="submenualternable">Gráfica De Picos. ▸</button><div class="contenidosubmenu"><button id="grafPicosEstandarDet">Del Estándar.</button><button id="grafPicosLMEstandar">De Levenberg-Marquardt.</button><button id="grafPicosPSOEstandar">De PSO.</button><button id="grafPicosGAEstandar">Del Algoritmo Genético.</button></div></div>
+              <!-- Se crea el menú Gráfica De Picos para graficar los picos del estándar para cada función. -->
+            <div class="submenu"><button class="submenualternable">Gráfica Del Ajuste. ▸</button><div class="contenidosubmenu"><button id="grafLMEstandar">De Levenberg-Marquardt.</button><button id="grafPSOEstandar">De PSO.</button><button id="grafGAEstandar">Del Algoritmo Genético.</button></div></div>
+              <!-- Se crea el menú Gráfica Del Ajuste para graficar la envolvente del estándar para cada función. -->
+            <div class="submenu"><button class="submenualternable">Gráfica De Descomposición De Perfiles. ▸</button><div class="contenidosubmenu"><button id="grafDeconvLMEstandar">De Picos De Levenberg-Marquardt.</button><button id="grafDeconvPSOEstandar">De Picos De PSO.</button><button id="grafDeconvGAEstandar">De Picos Del Algoritmo Genético.</button></div></div>
+              <!-- Se crea el menú Gráfica De Descomposición De Perfiles para graficar cada campana individual del estándar para cada función. -->
+          </div></div>
+          <div class="submenu"><button class="submenualternable">Gráficas De La Muestra. ▸</button><div class="contenidosubmenu">
+            <!-- Se crea el menú Gráficas De La Muestra para graficar los diferentes datos de la muestra. -->
+            <button id="grafMuestra">Gráfica De Datos Crudos De La Muestra.</button><button id="grafCorregida">Gráfica De Datos Actuales.</button>
+              <!-- Se crean los botones Gráfica De Datos Crudos De La Muestra y Gráfica De Datos Actuales para graficar los datos crudos y actuales de la muestra. -->
+            <div class="submenu"><button class="submenualternable">Gráfica De Picos. ▸</button><div class="contenidosubmenu"><button id="grafPicosMuestraDet">De la Muestra.</button><button id="grafPicosLM">De Levenberg-Marquardt.</button><button id="grafPicosPSO">De PSO.</button><button id="grafPicosGA">Del Algoritmo Genético.</button></div></div>
+              <!-- Se crea el menú Gráfica De Picos para graficar los picos de la muestra para cada función. -->
+            <div class="submenu"><button class="submenualternable">Gráfica Del Ajuste. ▸</button><div class="contenidosubmenu"><button id="grafLM">De Levenberg-Marquardt.</button><button id="grafPSO">De PSO.</button><button id="grafGA">Del Algoritmo Genético.</button></div></div>
+              <!-- Se crea el menú Gráfica Del Ajuste para graficar la envolvente de la muestra para cada función. -->
+            <div class="submenu"><button class="submenualternable">Gráfica De Descomposición De Perfiles. ▸</button><div class="contenidosubmenu"><button id="grafDeconvLM">De Picos De Levenberg-Marquardt.</button><button id="grafDeconvPSO">De Picos De PSO.</button><button id="grafDeconvGA">De Picos Del Algoritmo Genético.</button></div></div>
+              <!-- Se crea el menú Gráfica De Descomposición De Perfiles para graficar cada campana individual de la muestra para cada función. -->
+          </div></div>
+          <div class="submenu"><button class="submenualternable">Gráfica De Deconvolución. ▸</button><div class="contenidosubmenu">
+            <!-- Se crea el menú Gráfica De Deconvolución para graficar la deconvolución. -->
+            <div class="submenu"><button class="submenualternable">Gráfica General. ▸</button><div class="contenidosubmenu"><button id="grafPerfilPuroLM">De Levenberg-Marquardt.</button><button id="grafPerfilPuroPSO">De PSO.</button><button id="grafPerfilPuroGA">Del Algoritmo Genético.</button></div></div>
+              <!-- Se crea el menú Gráfica General para graficar la deconvolución general para cada función. -->
+            <div class="submenu"><button class="submenualternable">Gráficas Por Picos. ▸</button><div class="contenidosubmenu"><button id="grafDeconvPuraLM">De Picos De Levenberg-Marquardt.</button><button id="grafDeconvPuraPSO">De Picos De PSO.</button><button id="grafDeconvPuraGA">De Picos Del Algoritmo Genético.</button></div></div>
+              <!-- Se crea el menú Gráficas Por Picos para graficar la deconvolución por picos para cada función. -->
+          </div></div>
+          <div class="submenu"><button class="submenualternable">Gráficas De Residuos. ▸</button><div class="contenidosubmenu"><button id="grafResiduosLM">De Levenberg-Marquardt.</button><button id="grafResiduosPSO">De PSO.</button><button id="grafResiduosGA">Del Algoritmo Genético.</button></div></div>
+            <!-- Se crea el menú Gráficas De Residuos para graficar los residuos para cada función. -->
+          <button id="btnGraficarMetricas">Gráfica De Métricas De R<sub>wp</sub>​ Vs. GoF.</button>
+            <!-- Se crea el botón Gráfica De Métricas De Rwp​ Vs. GoF para graficar las métricas de cada optimización. -->
+        </div>
+      </div>
+      
+<!-- ================================================== -->
+<!-- Menú De Manejo De Datos. -->
+<!-- ================================================== -->
+      <div class="desplegable"><button id="btnManejo">Manejo De Datos. ▾</button>
+        <!-- Se crea el menú Manejo De Datos para las operaciones pre-analíticas destinadas a preparar y limpiar la señal de la muestra. -->
+        <div id="menuManejo" class="menudesplegable">
+          <!-- Se crea el menú desplegable principal del manejo de datos. -->
+          <button id="corrCero">Corrección Del Desplazamiento.</button><button id="elimEspurios">Eliminación De Picos Espurios.</button><button id="rebinning">Rebinning.</button><button id="elimKa2">Eliminación De Kα₂.</button><button id="restaFondoALS">Resta De Fondo (ALS).</button></div>
+            <!-- Se listan las operaciones pre-analíticas para la corrección del desplazamiento, eliminación de picos espurios, rebinning, eliminación de Kα₂ y realizar la resta de fondo (ALS). -->
+      </div>
+      
+<!-- ================================================== -->
+<!-- Menú De Calibración Del Estándar. -->
+<!-- ================================================== -->
+      <div class="desplegable"><button id="btnDeCalibracionDelEstandar">Calibración Del Estándar. ▾</button>
+        <!-- Se crea el menú Calibración Del Estándar para detectar picos y realizar las optimizaciones. -->
+        <div id="menuDeCalibracionDelEstandar" class="menudesplegable">
+          <!-- Se crea el menú desplegable principal de la calibración del estándar. -->
+          <button id="btnDetectarPicosEstandar">Detección De Picos Del Estándar.</button><button id="btnCalcularFWHMEstandar">FWHM Geométrico Del Estándar.</button>
+            <!-- Se crean los botones Detección De Picos Del Estándar y FWHM Geométrico Del Estándar para detectar los picos y el FWHM del estándar. -->
+          <div class="submenu"><button class="submenualternable">Optimización Del Estándar. ▸</button><div class="contenidosubmenu"><button id="btnLMEstandar">Levenberg-Marquardt.</button><button id="btnPSOEstandar">PSO.</button><button id="btnGAEstandar">Algoritmo Genético.</button></div></div>
+            <!-- Se listan las optimizaciones para el estándar. -->
+        </div>
+      </div>
+      
+<!-- ================================================== -->
+<!-- Menú De Calibración De La Muestra. -->
+<!-- ================================================== -->
+      <div class="desplegable"><button id="btnCalibracion">Calibración De La Muestra. ▾</button>
+        <!-- Se crea el menú Calibración De La Muestra para detectar picos y realizar las optimizaciones. -->
+        <div id="menuCalibracion" class="menudesplegable">
+          <!-- Se crea el menú desplegable principal de la calibración de la muestra. -->
+          <button id="btnDetectarPicosMuestra">Detección De Picos De La Muestra.</button>
+            <!-- Se crea el botón Detección De Picos De La Muestra para detectar los picos de la muestra. -->
+          <div class="submenu"><button class="submenualternable">Optimización De La Muestra. ▸</button><div class="contenidosubmenu"><button id="btnLM">Levenberg-Marquardt.</button><button id="btnPSO">PSO.</button><button id="btnGA">Algoritmo Genético.</button></div></div>
+            <!-- Se listan las optimizaciones para la muestra. -->
+        </div>
+      </div>
+      
+<!-- ================================================== -->
+<!-- Resta instrumental. -->
+<!-- ================================================== -->
+      <button id="btnRestaInstrumental">Resta Instrumental.</button>
+        <!-- Se crea el botón Resta Instrumental que desencadena el algoritmo de deconvolución, utilizando el modelo del estándar. -->    
+        
+<!-- ================================================== -->
+<!-- Comparación De Optimizaciones. -->
+<!-- ================================================== -->
+      <button id="btnMejorOptimizador">Comparación De Optimizaciones.</button>
+        <!-- Se crea el botón Comparación De Optimizaciones añade que compara los tres métodos de minimización de error ejecutados para sugerir el más apropiado. -->
+    </section>
+
+
+<!-- ================================================== -->
+<!-- Cuadro 3: Gráfica. -->
+<!-- ================================================== -->
+    <main id="grafica"><button id="btnSalirPantallaCompleta">Salir De La Pantalla Completa.</button><div class="contenedordegrafica"><canvas id="graficaDRX"></canvas></div></main>
+      <!-- Se crea la región principal de la gráfica y el botón Salir De La Pantalla Completa. -->
+
+
+<!-- ================================================== -->
+<!-- Cuadro 4: Resultados y logs. -->
+<!-- ================================================== -->
+    <section id="log"><h3>Resultados Y Logs.</h3><pre id="logText"></pre></section>
+      <!-- Se crea la región para la impresión de cadenas de texto crudas, permitiendo monitorear variables en tiempo real. -->
+    
+    
+<!-- ================================================== -->
+<!-- Cuadro 5: Imagen. -->
+<!-- ================================================== -->
+    <aside id="imagen"><img src="static/anima.png" alt="Anima" /></aside>
+      <!-- Se crea la región de la imagen de la página. -->
+
+
+<!-- ================================================== -->
+<!-- Cuadro 6: Gráficas De Residuos Y Métricas. -->
+<!-- ================================================== -->
+    <aside id="GraficasDeResiduosYMetricas"><h2>Gráficas De Residuos Y Métricas.</h2><div id="cajaResiduos"><canvas id="graficaResiduos"></canvas></div><div id="cajaMetricas"><canvas id="graficaMetricas"></canvas></div></aside>
+      <!-- Se crea la región para las gráficas de residuos y las métricas. -->
+      
+      
+      
+<!-- ================================================== -->
+<!-- Módulos De Carga. -->
+<!-- ================================================== -->
+<div id="ModuloDialogoEstandar" class="dialogo-centrado"><div class="caja-dialogo"><h3 id="tituloDialogoEstandar">Cargar Archivo Estándar.asr</h3><p>¿Deseas Cargar Tu Archivo Estándar (.asr) Para Realizar La Resta Instrumental?</p><button id="btnCargarEstandar">Cargar Estándar.</button><button id="btnOmitirEstandar">Omitir Y Cargar Muestra.</button></div></div>
+  <!-- Se crea la región para el módulo que permite omitir o cargar el archivo estándar. -->
+<div id="ModuloDialogoMuestra" class="dialogo-centrado"><div class="caja-dialogo"><h3 id="tituloDialogoMuestra">Cargar Archivo Muestra.asr</h3><p>Selecciona Tu Archivo De Muestra (.asr)</p><button id="btnCargarMuestra">Cargar Muestra.</button><button id="btnCancelarMuestra">Cancelar.</button></div></div></div>
+  <!-- Se crea la región para el módulo que permite cancelar o cargar el archivo muestra. -->
+
+
+
+<!-- ================================================== -->
+<!-- Final. -->
+<!-- ================================================== -->
+  <script src="js/app.js"></script> 
+  <!-- Se enlaza con el archivo app.js de JavaScript. --> 
+</body>
+</html>

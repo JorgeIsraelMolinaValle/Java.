@@ -1,0 +1,171 @@
+/* ================================================== */
+/* .css De Mosli Tesis Molina Valle Jorge Israel. */
+/* ================================================== */
+
+
+
+/* ================================================== */
+/* Configuración Inicial. */
+/* ================================================== */
+html, body { height: 100%; }
+    /* Se obliga a que la página ocupe el 100% de la altura de la pantalla disponible. */
+body { margin: 0; background-color: black; font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; color: white; }
+    /* Se quitan los márgenes por defecto, se pinta el fondo de negro, se asigna una lista de fuentes de texto y se pinta la letra de blanco. */
+    
+    
+    
+/* ================================================== */
+/* Video. */
+/* ================================================== */
+#pantallacarga { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center; background: #000; }
+    /* Se crea una cortina negra que cubre toda la pantalla y se ubica por encima de cualquier otro elemento para mostrar el video de carga al centro. */
+#pantallacarga video { width: 100%; height: 100%; object-fit: cover; }
+    /* Se estira el video para que llene todo el espacio de la cortina sin deformarse, recortando los bordes. */
+#botonomitir { position: fixed; right: 20px; top: 20px; z-index: 10000; background: rgba(0,0,0,0.6); color: #fff; border: none; padding: 10px 14px; cursor: pointer; border-radius: 6px; }
+    /* Se coloca el botón de "omitir" en la esquina superior derecha, dándole un fondo oscuro semi-transparente, bordes redondeados y asegurando que quede por encima del video. */
+
+
+
+/* ================================================== */
+/* Cuadros. */
+/* ================================================== */
+
+
+/* ================================================== */
+/* Cuadro Principal De La Estructura. */
+/* ================================================== */
+.contenedor { display: grid; grid-template-areas: "titulo titulo" "controles controles" "grafica GraficasDeResiduosYMetricas" "log imagen"; grid-template-columns: 3fr 1fr; grid-template-rows: auto auto 1fr auto; gap: 10px; padding: 10px; height: 100vh; box-sizing: border-box; visibility: visible; }
+    /* Se divide la pantalla en zonas de trabajo usando una cuadrícula: el lado izquierdo es más ancho (3/4) para la gráfica principal, y el derecho (1/4) para los cuadros secundarios. Se asigna el tamaño y el acomodo de cada bloque. */
+    
+
+/* ================================================== */
+/* Cuadro 1: Título. */
+/* ================================================== */
+#titulo { grid-area: titulo; text-align: center; background-color: transparent; }
+    /* Se asigna la ubicación del título en la parte más alta de la pantalla, centrado y sin fondo de color. */
+#titulo h1 { font-size: 2em; color: white; margin: 0; }
+    /* Se le da un tamaño grande a la letra del título, en color blanco y sin espacio sobrante alrededor. */
+    
+    
+/* ================================================== */
+/* Cuadro 2: Botones. */
+/* ================================================== */
+#controles { grid-area: controles; background-color: #ccc; color: black; padding: 10px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    /* Se coloca la barra de botones debajo del título, con fondo gris claro. Se acomodan los botones en fila, dejándolos pasar al siguiente renglón si no caben. */
+#controles input[type=file] { background: #fff; }
+    /* Se le pone fondo blanco al botón específico que se usa para buscar y cargar archivos. */
+#controles button { background-color: #007bff; color: white; border: none; padding: 8px 12px; margin: 0; cursor: pointer; border-radius: 4px; }
+    /* Se estandariza el diseño de los botones normales: azules, sin bordes, con texto blanco y esquinas ligeramente redondeadas. */
+
+/* ================================================== */
+/* Menús Desplegables. */
+/* ================================================== */
+.desplegable { display: inline-block; position: relative; }
+    /* Se prepara el botón para que los menús que salgan de él se posicionen justo debajo. */
+.menudesplegable { display: none; position: absolute; left: 0; top: 100%; background: #fff; color: #000; border: 1px solid #ccc; border-radius: 6px; flex-direction: column; padding: 6px; z-index: 10; }
+    /* Se diseña el cuadro del menú oculto: fondo blanco, borde gris, esquinas redondeadas y se asegura de que quede flotando por encima del resto de la página. */
+.menudesplegable button { display: block; width: 100%; background: transparent; border: none; padding: 8px; text-align: left; cursor: pointer; }
+    /* Se ajustan los botones dentro del menú para que abarquen todo el ancho disponible, sin fondo, con texto a la izquierda y listos para ser clickeados. */
+.menudesplegable button:hover { background: #eaeaea; cursor: pointer; }
+    /* Se hace que el fondo de las opciones cambie a un gris claro cuando el usuario pase el ratón por encima. */
+.desplegable.open .menudesplegable { display: block; }
+    /* Se activa la visibilidad del menú desplegable únicamente cuando el sistema le añade la etiqueta "open" al botón contenedor. */
+
+/* ================================================== */
+/* Submenús Desplegables. */
+/* ================================================== */
+.submenu { position: relative; }
+    /* Se prepara la opción del menú principal para alojar a su vez otro cuadro de opciones extra. */
+.submenualternable { display: block; width: 100%; background: #f2f2f2; color: #000; border: none; text-align: left; padding: 8px 12px; cursor: pointer; border-radius: 4px; }
+    /* Se diseña el botón que abre el menú extra: se pinta de un gris suave para distinguirlo del fondo blanco del menú principal. */
+.submenualternable:hover { background: #eaeaea; }
+    /* Se oscurece ligeramente el fondo del botón al pasar el cursor para confirmar que es interactivo. */
+.contenidosubmenu { display: none; position: absolute; left: 100%; top: 0; background: #fff; color: #000; min-width: 200px; border: 1px solid #ccc; border-radius: 6px; z-index: 100; }
+    /* Se diseña el cuadro de las opciones extra: se oculta inicialmente y se posiciona flotando justo a la derecha del botón que lo abre. */
+.submenu:hover > .contenidosubmenu { display: block; }
+    /* Se programa el submenú para que aparezca automáticamente cuando el ratón se pone sobre el botón contenedor. */
+.contenidosubmenu button { display: block; width: 100%; background: transparent; color: #000; border: none; text-align: left; padding: 8px 12px; cursor: pointer; }
+    /* Se estandariza el estilo de los botones secundarios dentro del cuadro extra para que coincidan con los del menú principal. */
+.contenidosubmenu button:hover { background: #eaeaea; }
+    /* Se añade el efecto visual de oscurecimiento al seleccionar una opción secundaria. */
+
+
+/* ================================================== */
+/* Cuadro 3: Gráfica. */
+/* ================================================== */
+#grafica { grid-area: grafica; background-color: #fff; padding: 8px; overflow: hidden; border: 1px solid #ddd; display: flex; flex-direction: column; }
+    /* Se asigna la posición para la gráfica, pintando la caja de blanco, poniéndole un borde delgado y evitando que el contenido se salga. */
+.contenedordegrafica { width: 100%; height: 100%; position: relative; flex: 1; }
+    /* Se asegura que el espacio donde se va a dibujar la gráfica se expanda para llenar toda la caja blanca disponible. */
+#grafica canvas { background: #ffffff; display: block; width: 100%; height: 100%; }
+    /* Se define el lienzo exacto donde se pintan las líneas y puntos, dándole un fondo blanco y ajustándolo al tamaño del contenedor. */
+
+/* ================================================== */
+/* Pantalla Completa De La Gráfica. */
+/* ================================================== */
+#grafica:fullscreen, #grafica:-webkit-full-screen { width: 100vw; height: 100vh; background-color: white; display: flex; justify-content: center; align-items: center; }
+    /* Cuando se activa el modo pantalla completa, se estira la caja blanca para que cubra la totalidad de la pantalla del monitor. */
+#grafica:fullscreen canvas { width: 100vw !important; height: 100vh !important; }
+    /* Se fuerza al lienzo a obedecer y estirarse junto con la caja blanca en pantalla completa. */
+#btnSalirPantallaCompleta { position: fixed; top: 20px; right: 20px; z-index: 99999; display: none; background: rgba(0, 0, 0, 0.6); color: white; border: none; padding: 10px 14px; border-radius: 6px; cursor: pointer; font-size: 14px; transition: background 0.3s, transform 0.2s; }
+    /* Se esconde por defecto el botón para salir de la pantalla completa y se diseña para que, cuando aparezca, esté flotando arriba a la derecha con un fondo negro transparente. */
+#btnSalirPantallaCompleta:hover { background: rgba(0, 0, 0, 1); transform: scale(1.15); }
+    /* Se añade un efecto al botón de salida: al pasar el ratón por encima, se pone totalmente negro y se hace ligeramente más grande. */
+#grafica:fullscreen #btnSalirPantallaCompleta, #grafica:-webkit-full-screen #btnSalirPantallaCompleta { display: block; }
+    /* Se da la orden de mostrar el botón flotante de salida únicamente cuando la gráfica está ocupando toda la pantalla. */
+
+
+/* ================================================== */
+/* Cuadro 4: Resultados Y Logs. */
+/* ================================================== */
+#log { grid-area: log; background-color: #222; padding: 10px; color: white; overflow: auto; height: 140px; }
+    /* Se ubica la caja de texto en la parte inferior izquierda de la cuadrícula, dándole un fondo gris oscuro, limitando su altura y permitiendo desplazar el texto si es muy largo. */
+    
+    
+/* ================================================== */
+/* Cuadro 5: Imagen. */
+/* ================================================== */
+#imagen { grid-area: imagen; background-color: #222; display: flex; justify-content: center; align-items: center; }
+    /* Se asigna la esquina inferior derecha de la cuadrícula a un contenedor con fondo oscuro, preparado para centrar cualquier imagen en su interior. */
+#imagen img { max-width: 100%; max-height: 100%; }
+    /* Se asegura que la imagen colocada en esa zona nunca sea más grande que su contenedor, encogiéndose si es necesario. */
+    
+  
+/* ================================================== */
+/* Cuadro 6: Gráficas De Residuos Y Métricas. */
+/* ================================================== */
+#GraficasDeResiduosYMetricas { grid-area: GraficasDeResiduosYMetricas; background-color: #333; color: white; padding: 10px; overflow-y: auto; display: flex; flex-direction: column; }
+    /* Se ubica el bloque en el lado derecho de la pantalla, se le pone un fondo gris oscuro. */
+#cajaResiduos { position: relative; flex: 1; width: 100%; min-height: 250px; margin-bottom: 15px; border-bottom: 1px solid #555; padding-bottom: 10px; background-color: #ffffff; }
+    /* Se diseña el marco blanco para la gráfica de residuos, dándole una altura mínima y separándola de la gráfica inferior con un borde. */
+#graficaResiduos { border-radius: 4px; }
+    /* Se suavizan ligeramente las esquinas del lienzo donde se pinta la gráfica de residuos. */
+#cajaMetricas { position: relative; flex: 1; width: 100%; min-height: 250px; background-color: #ffffff; }
+    /* Se diseña el marco blanco para la gráfica de barras de las métricas, asignándole una altura mínima igual a la anterior. */
+#graficaMetricas { border-radius: 4px; }
+    /* Se redondean las esquinas del lienzo que aloja las barras de métricas. */
+    
+    
+        
+/* ================================================== */
+/* Módulos De Carga. */
+/* ================================================== */
+#ModuloDialogoEstandar, #ModuloDialogoMuestra { display: none; }
+    /* Se ocultan por defecto las ventanas de advertencia para que solo aparezcan cuando el sistema lo requiera. */
+.dialogo-centrado { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.45); display: flex; justify-content: center; align-items: center; z-index: 1000; }
+    /* Se diseña un fondo oscuro transparente que bloquea la pantalla y centra la caja de mensaje. */
+.caja-dialogo { background: black; padding: 18px; border-radius: 8px; min-width: 300px; text-align: center; }
+    /* Se diseña la caja de alerta principal con fondo negro, esquinas redondeadas, texto centrado y un tamaño mínimo. */
+    
+    
+    
+/* ================================================== */
+/* Diseño Para Pantallas Pequeñas Y Celulares. */
+/* ================================================== */
+@media (max-width: 900px) {
+    /* Se activa un conjunto de reglas especiales únicamente cuando la ventana del navegador o la pantalla sea más estrecha de 900 píxeles. */
+  .contenedor { grid-template-columns: 1fr; grid-template-areas: "titulo" "controles" "grafica" "GraficasDeResiduosYMetricas" "log" "imagen"; grid-auto-rows: min-content; }
+      /* Se rompe la cuadrícula original de dos columnas y se apilan todas las secciones en una sola columna gigante para que se puedan leer deslizando hacia abajo. */
+  #imagen { order: 6; }
+      /* Se asegura que el logotipo o imagen decorativa se mueva hasta el último lugar del fondo en pantallas pequeñas. */
+}
